@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Public API Playground — Explore Free APIs</title>
+    <meta name="description"
+        content="A beautiful interactive playground to explore free public APIs — fetch random dogs, jokes, user profiles, and posts." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- Animated background orbs -->
+    <div class="bg-orbs" aria-hidden="true">
+        <div class="orb orb--1"></div>
+        <div class="orb orb--2"></div>
+        <div class="orb orb--3"></div>
+    </div>
+
+    <!-- ===== HEADER ===== -->
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="logo-badge">API</div>
+            <div>
+                <h1 class="logo">Public API Playground</h1>
+                <p class="tagline">Explore free APIs in one beautiful interface</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== MAIN GRID ===== -->
+    <main class="grid-container">
+
+        <!-- ── Card 1 : Dog Finder ── -->
+        <section class="card" id="dog-card">
+            <div class="card-header">
+                <div class="card-icon card-icon--dog">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M8 14s1.5 2 4 2 4-2 4-2" />
+                        <line x1="9" y1="9" x2="9.01" y2="9" />
+                        <line x1="15" y1="9" x2="15.01" y2="9" />
+                    </svg>
+                </div>
+                <div>
+                    <h2 class="card-title">Dog Finder</h2>
+                    <p class="card-subtitle">Random breeds from around the world</p>
+                </div>
+            </div>
+            <div class="card-body" id="dog-result">
+                <div class="placeholder">
+                    <div class="placeholder-icon">🐕</div>
+                    <p>Click below to fetch a random dog</p>
+                </div>
+            </div>
+            <div class="card-actions">
+                <button class="btn btn--primary" id="btn-dog">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="23 4 23 10 17 10" />
+                        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+                    </svg>
+                    Get Dog
+                </button>
+                <button class="btn btn--secondary" id="btn-copy-dog-url" disabled>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                    </svg>
+                    Copy URL
+                </button>
+            </div>
+        </section>
+
+        <!-- ── Card 2 : Joke Generator ── -->
+        <section class="card" id="joke-card">
+            <div class="card-header">
+                <div class="card-icon card-icon--joke">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M8 14s1.5 2 4 2 4-2 4-2" />
+                        <line x1="9" y1="9" x2="9.01" y2="9" />
+                        <line x1="15" y1="9" x2="15.01" y2="9" />
+                    </svg>
+                </div>
+                <div>
+                    <h2 class="card-title">Joke Generator</h2>
+                    <p class="card-subtitle">Fresh jokes delivered instantly</p>
+                </div>
+            </div>
+            <div class="card-body" id="joke-result">
+                <div class="placeholder">
+                    <div class="placeholder-icon">😄</div>
+                    <p>Ready for a laugh? Hit the button!</p>
+                </div>
+            </div>
+            <div class="card-actions">
+                <button class="btn btn--primary" id="btn-joke">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                    </svg>
+                    Get Joke
+                </button>
+                <button class="btn btn--secondary" id="btn-next-joke" disabled>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="5 12 12 5 19 12" />
+                        <polyline points="12 19 12 5" />
+                    </svg>
+                    Next Joke
+                </button>
+            </div>
+        </section>
+
+        <!-- ── Card 3 : Random User ── -->
+        <section class="card" id="user-card">
+            <div class="card-header">
+                <div class="card-icon card-icon--user">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                    </svg>
+                </div>
+                <div>
+                    <h2 class="card-title">Random User</h2>
+                    <p class="card-subtitle">Discover people from anywhere</p>
+                </div>
+            </div>
+            <div class="card-body" id="user-result">
+                <div class="placeholder">
+                    <div class="placeholder-icon">🌍</div>
+                    <p>Discover a random person from around the world</p>
+                </div>
+            </div>
+            <div class="card-actions">
+                <button class="btn btn--primary" id="btn-user">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="23 4 23 10 17 10" />
+                        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+                    </svg>
+                    Get User
+                </button>
+            </div>
+        </section>
+
+        <!-- ── Card 4 : Posts Viewer ── -->
+        <section class="card" id="posts-card">
+            <div class="card-header">
+                <div class="card-icon card-icon--posts">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                        <polyline points="14 2 14 8 20 8" />
+                        <line x1="16" y1="13" x2="8" y2="13" />
+                        <line x1="16" y1="17" x2="8" y2="17" />
+                        <polyline points="10 9 9 9 8 9" />
+                    </svg>
+                </div>
+                <div>
+                    <h2 class="card-title">Posts Viewer</h2>
+                    <p class="card-subtitle">Browse placeholder articles</p>
+                </div>
+            </div>
+            <div class="card-body" id="posts-result">
+                <div class="placeholder">
+                    <div class="placeholder-icon">📰</div>
+                    <p>Browse the latest posts from a placeholder API</p>
+                </div>
+            </div>
+            <div class="card-actions">
+                <button class="btn btn--primary" id="btn-posts">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="8" y1="6" x2="21" y2="6" />
+                        <line x1="8" y1="12" x2="21" y2="12" />
+                        <line x1="8" y1="18" x2="21" y2="18" />
+                        <line x1="3" y1="6" x2="3.01" y2="6" />
+                        <line x1="3" y1="12" x2="3.01" y2="12" />
+                        <line x1="3" y1="18" x2="3.01" y2="18" />
+                    </svg>
+                    Get Posts
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer">
+        <p>Built with ♥ using free public APIs · No API keys required</p>
+    </footer>
+
+    <!-- ===== POST DETAIL MODAL ===== -->
+    <div class="modal-overlay" id="post-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close" aria-label="Close modal">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+            </button>
+            <div class="modal-badge">Post Details</div>
+            <h3 class="modal-title" id="modal-title"></h3>
+            <p class="modal-body" id="modal-body"></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
